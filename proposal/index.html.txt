@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Only Tasmiya ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:black;
+  color:white;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+input,button{
+  padding:14px 18px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  outline:none;
+}
+button{
+  background:#ff2f6d;
+  color:white;
+  cursor:pointer;
+}
+.hidden{display:none}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+.photos{
+  display:flex;
+  gap:25px;
+  justify-content:center;
+  margin-top:30px;
+}
+.photos img{
+  width:170px;
+  border-radius:25px;
+  box-shadow:0 0 30px #ff4d88;
+  animation:float 5s ease-in-out infinite;
+  will-change:transform;
+}
+.photos img:nth-child(2){animation-delay:2.5s}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+  100%{transform:translateY(0)}
+}
+
+.shayari{
+  font-size:22px;
+  line-height:1.5;
+  margin-top:20px;
+  min-height:90px;
+}
+
+#proposalBtn{
+  margin-top:30px;
+  font-size:20px;
+  padding:16px 30px;
+}
+
+/* ❤️ I LOVE YOU TEXT */
+#loveText{
+  font-size:48px;
+  margin-top:30px;
+  color:#ff4d88;
+  text-shadow:
+    0 0 10px #ff4d88,
+    0 0 30px #ff4d88,
+    0 0 60px #ff99bb;
+  animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{opacity:0.6;transform:scale(1)}
+  to{opacity:1;transform:scale(1.08)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOCK SCREEN -->
+<div class="center" id="lock">
+  <h2>🔐 Enter My Heart Password</h2>
+  <p>Hint: Tumhara hi naam ❤️</p><br>
+  <input id="pass" placeholder="Password">
+  <br><br>
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- ❤️ MAIN CONTENT -->
+<div id="main" class="hidden">
+  <audio src="love.mp3" autoplay loop></audio>
+
+  <div class="center">
+    <h1>Tasmiya ❤️</h1>
+
+    <div class="shayari" id="text"></div>
+
+    <div class="photos">
+      <img src="her1.jpg">
+      <img src="her2.jpg">
+    </div>
+
+    <button id="proposalBtn" onclick="explodeHearts()">
+      Will You Be Mine Forever? 💍
+    </button>
+
+    <!-- 💖 LOVE TEXT -->
+    <h1 id="loveText" class="hidden">
+      I LOVE YOU TASMIYA ♥️
+    </h1>
+  </div>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+window.onresize=()=>{
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+}
+
+// 🔓 UNLOCK
+function unlock(){
+  if(pass.value.toLowerCase()=="tasmiya"){
+    lock.style.display="none";
+    main.classList.remove("hidden");
+    startTyping();
+    heartRain();
+    fireworks();
+  }else{
+    alert("Wrong password ❤️");
+  }
+}
+
+// ✍️ TYPEWRITER SHAYARI
+let msg="Tum meri aadat nahi… zarurat ho ❤️\nTum meri kahani nahi… meri poori duniya ho 💖";
+let i=0;
+function startTyping(){
+  let t=setInterval(()=>{
+    if(i<msg.length){
+      text.innerHTML+=msg[i]=="\n"?"<br>":msg[i];
+      i++;
+    }else clearInterval(t);
+  },65);
+}
+
+// ❤️ HEART RAIN
+let hearts=[];
+function heartRain(){
+  for(let i=0;i<100;i++){
+    hearts.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height,
+      s:Math.random()*18+12,
+      v:Math.random()*1.5+0.8
+    });
+  }
+  animate();
+}
+
+// 🎆 FIREWORKS
+let fireworksArr=[];
+function fireworks(){
+  setInterval(()=>{
+    fireworksArr.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height/2,
+      r:0,
+      max:Math.random()*60+40
+    });
+  },900);
+}
+
+// 💥 HEART EXPLOSION + LOVE TEXT
+function explodeHearts(){
+  document.getElementById("loveText").classList.remove("hidden");
+
+  for(let i=0;i<180;i++){
+    fireworksArr.push({
+      x:canvas.width/2,
+      y:canvas.height/2,
+      r:0,
+      max:Math.random()*150+100
+    });
+  }
+}
+
+// 🎥 MAIN ANIMATION LOOP (ULTRA SMOOTH)
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // Heart Rain
+  hearts.forEach(h=>{
+    ctx.font=h.s+"px Arial";
+    ctx.fillText("❤️",h.x,h.y);
+    h.y+=h.v;
+    if(h.y>canvas.height) h.y=0;
+  });
+
+  // Fireworks
+  fireworksArr.forEach((f,i)=>{
+    ctx.beginPath();
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    ctx.strokeStyle="rgba(255,100,150,0.8)";
+    ctx.stroke();
+    f.r+=3;
+    if(f.r>f.max) fireworksArr.splice(i,1);
+  });
+
+  requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
